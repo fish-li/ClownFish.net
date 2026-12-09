@@ -48,7 +48,6 @@ public class InsertTest
      
 
     [TestMethod]
-    [Obsolete]
     public void Test_Duplicate_insert2()
     {
         using( DbContext dbContext = DbContext.Create("mysql") ) {
@@ -59,12 +58,12 @@ public class InsertTest
             // 先执行删除，清空环境
             dbContext.CPQuery.Create("delete from categories where CategoryName = @CategoryName", category1).ExecuteNonQuery();
 
-            var successed = category1.Insert2(dbContext);      // 第一次成功插入
-            Assert.IsTrue(successed);
+            var successed = dbContext.Entity.Insert(category1, InsertOption.AllFields | InsertOption.IgnoreDuplicateError);
+            Assert.IsTrue(successed > 0);
 
 
-            successed = category1.Insert2(dbContext);          // 唯一索引导致插入时发生异常 
-            Assert.IsFalse(successed);
+            successed = dbContext.Entity.Insert(category1, InsertOption.AllFields | InsertOption.IgnoreDuplicateError);
+            Assert.IsFalse(successed > 0);
 
             Assert.IsTrue(dbContext.Connection.GetType().FullName.StartsWith("MySqlConnector.MySqlConnection"));
         }
@@ -73,7 +72,6 @@ public class InsertTest
 
 
     [TestMethod]
-    [Obsolete]
     public async Task Test_Duplicate_insert2Async()
     {
         using( DbContext dbContext = DbContext.Create("mysql") ) {
@@ -84,11 +82,11 @@ public class InsertTest
             // 先执行删除，清空环境
             await dbContext.CPQuery.Create("delete from categories where CategoryName = @CategoryName", category1).ExecuteNonQueryAsync();
 
-            var result1 = await category1.Insert2Async(dbContext);       // 第一次成功插入
-            Assert.IsTrue(result1);
+            var result1 = await dbContext.Entity.InsertAsync(category1, InsertOption.AllFields | InsertOption.IgnoreDuplicateError);       // 第一次成功插入
+            Assert.IsTrue(result1 > 0);
 
-            result1 = await category1.Insert2Async(dbContext);          // 唯一索引导致插入时发生异常 
-            Assert.IsFalse(result1);
+            result1 = await dbContext.Entity.InsertAsync(category1, InsertOption.AllFields | InsertOption.IgnoreDuplicateError);          // 唯一索引导致插入时发生异常 
+            Assert.IsFalse(result1 > 0);
 
 
             Assert.IsTrue(dbContext.Connection.GetType().FullName.StartsWith("MySqlConnector.MySqlConnection"));

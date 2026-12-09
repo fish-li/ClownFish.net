@@ -47,7 +47,6 @@ public class InsertTest
 
 
     [TestMethod]
-    [Obsolete]
     public void Test_Duplicate_insert2()
     {
         using( DbContext dbContext = DbContext.Create("postgresql") ) {
@@ -58,12 +57,12 @@ public class InsertTest
             // 先执行删除，清空环境
             dbContext.CPQuery.Create("delete from categories where CategoryName = @CategoryName", category1).ExecuteNonQuery();
 
-            var successed = category1.Insert2(dbContext);
-            Assert.IsTrue(successed);
+            var successed = dbContext.Entity.Insert(category1, InsertOption.AllFields | InsertOption.IgnoreDuplicateError);
+            Assert.IsTrue(successed > 0);
 
 
-            successed = category1.Insert2(dbContext);
-            Assert.IsFalse(successed);
+            successed = dbContext.Entity.Insert(category1, InsertOption.AllFields | InsertOption.IgnoreDuplicateError);
+            Assert.IsFalse(successed > 0);
 
         }
     }

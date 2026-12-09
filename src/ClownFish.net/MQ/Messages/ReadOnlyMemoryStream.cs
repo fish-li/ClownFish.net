@@ -8,6 +8,7 @@
 /// </summary>
 public static class BufferExtension
 {
+#if ! NET11_0_OR_GREATER
     private static readonly ConstructorInfo s_ctor = null;
 
     [UnconditionalSuppressMessage("Trimming", "IL2026: Assembly.GetType")]
@@ -22,6 +23,8 @@ public static class BufferExtension
         s_ctor = type.GetConstructor(new Type[] { typeof(ReadOnlyMemory<byte>) });
     }
 
+#endif
+
     /// <summary>
     /// 根据 ReadOnlyMemory 实例创建一个只读流，且不提供异步操作
     /// </summary>
@@ -29,7 +32,14 @@ public static class BufferExtension
     /// <returns></returns>
     public static Stream AsReadonlyStream(this ReadOnlyMemory<byte> buffer)
     {
+#if NET11_0_OR_GREATER
+        // .net11 换了个位置，System.Private.CoreLib, Version=11.0.0.0，    System.IO.ReadOnlyMemoryStream
+        // 而且可以直接 new
+        return new ReadOnlyMemoryStream(buffer);
+
+#else
         return (Stream)s_ctor.Invoke(new object[] { buffer });
+#endif
     }
 }
 

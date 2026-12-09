@@ -54,7 +54,16 @@ public class OrderDetailX3 : Entity
     [DbColumn(Identity = true)]
     public int NewID { get; set; }
 
-    [DbColumn(DefaultValue = 2.34)]
+#if NET11_0_OR_GREATER
+    // 在 .net 11 下会出现数据错误，导致测试失败，所以改成用 字符串 类型的默认值。
+    // https://learn.microsoft.com/zh-cn/dotnet/core/compatibility/core-libraries/11/decimal-biginteger-floating-point-conversions
+    // 另一个坑就是 decimal 不是基元类型，不能出现在 Attribute 的构造函数参数中，所以只能用字符串类型的默认值。
+    [DbColumn(DefaultValue = "2.34")]
+#else
+    [DbColumn(DefaultValue = 2.34)]   // 注意：这个默认值是一个 double 类型，和属性类型 decimal 不匹配，但是ClownFish会自动转换
+#endif
+
+    // [DbColumn(DefaultValue = 2.34)]   // 这个属性的默认值是一个 double 类型，和属性类型 decimal 不匹配，
     public decimal UnitPrice { get; set; }
 
     [DbColumn(DefaultValue = 123, Alias = "Quantity2")]

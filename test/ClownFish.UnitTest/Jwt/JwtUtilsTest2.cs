@@ -367,22 +367,34 @@ public class JwtUtilsTest2
         string body1 = JwtUtils.Decode2(token1, x509, "RS256");
         Console.WriteLine(body1);
 
+#if NET11_0_OR_GREATER
+        MyAssert.IsError<SignatureVerificationException>(() => {
+            string token2 = token1.Substring(0, token1.Length - 1) + "h";
+            string body2 = JwtUtils.Decode2(token2, x509, "RS256");
+        });
+
+        MyAssert.IsError<SignatureVerificationException>(() => {
+            string token3 = token1.Substring(0, token1.Length - 1) + "v";
+            string body3 = JwtUtils.Decode2(token3, x509, "RS256");
+        });
+#else
         string token2 = token1.Substring(0, token1.Length - 1) + "h";   // 把最后一位从  g => (h - v) 之间任何一个字符
         string body2 = JwtUtils.Decode2(token2, x509, "RS256");         // 这里居然可以通过RSA的签名验证！！
         Assert.AreEqual(body1, body2);
 
+
         string token3 = token1.Substring(0, token1.Length - 1) + "v";
         string body3 = JwtUtils.Decode2(token3, x509, "RS256");
         Assert.AreEqual(body1, body3);
-
+#endif
         MyAssert.IsError<SignatureVerificationException>(() => {
-            string token3 = token1.Substring(0, token1.Length - 2) + "rw";
-            string body3 = JwtUtils.Decode2(token3, x509, "RS256");
+            string token4 = token1.Substring(0, token1.Length - 2) + "rw";
+            string body4 = JwtUtils.Decode2(token4, x509, "RS256");
         });
 
         MyAssert.IsError<SignatureVerificationException>(() => {
-            string token3 = token1.Substring(0, token1.Length - 2) + "rg";
-            string body3 = JwtUtils.Decode2(token3, x509, "RS256");
+            string token5 = token1.Substring(0, token1.Length - 2) + "rg";
+            string body5 = JwtUtils.Decode2(token5, x509, "RS256");
         });
         
     }

@@ -1,11 +1,11 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
     <PropertyGroup>
-        <TargetFrameworks>net10.0;net8.0;net462</TargetFrameworks>
+        <TargetFrameworks>net11.0;net10.0;net462</TargetFrameworks>
         <RootNamespace>ClownFish.Email</RootNamespace>
-        <AssemblyVersion>10.0.0.0</AssemblyVersion>
-        <Version>10.26.917.1</Version>
-        <FileVersion>10.26.917.1</FileVersion>
+        <AssemblyVersion>11.0.0.0</AssemblyVersion>
+        <Version>11.26.1209.1</Version>
+        <FileVersion>11.26.1209.1</FileVersion>
         <SatelliteResourceLanguages>xx</SatelliteResourceLanguages>
         <OutputPath>bin</OutputPath>
         <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
@@ -21,6 +21,10 @@
         <PackageProjectUrl>https://github.com/fish-li/ClownFish.net</PackageProjectUrl>
         <Description>基于ClownFish.net的Email简单封装工具类库</Description>
     </PropertyGroup>
+
+	<PropertyGroup Condition=" '$(TargetFramework)' == 'net11.0' ">
+		<Features>runtime-async=on</Features>
+	</PropertyGroup>
 
     <ItemGroup>
         <PackageReference Include="MailKit" Version="4.16.0" />

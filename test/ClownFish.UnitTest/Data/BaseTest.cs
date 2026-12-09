@@ -18,7 +18,7 @@ public abstract class BaseTest
     }
 
 
-#if NET10_0
+#if NET10_0_OR_GREATER
     // 【国产数据库】不是想运行就能运行的，它们有license限制，没办法一直对它测试！
     public static readonly string[] ConnNames = new string[] { "mysql", "sqlserver", "postgresql",
             //"kingbase2",    // 人大金仓，使用 Kdbndp 驱动

@@ -99,7 +99,6 @@ public class DataTypeTest
 
 
     [TestMethod]
-    [Obsolete]
     public async Task Test_MySQL_各种数据库类型_读取写入()
     {
         using( DbContext dbContext = DbContext.Create("mysql") ) {
@@ -114,8 +113,8 @@ public class DataTypeTest
             List<MySqlDataType> list0 = new List<MySqlDataType> { row1, row2 };
 
             // 写入二条数据
-            long newId1 = row1.Insert(dbContext, true);
-            long newId2 = await row2.InsertAsync(dbContext, true);
+            long newId1 = dbContext.Entity.Insert(row1, InsertOption.GetNewId);
+            long newId2 = await dbContext.Entity.InsertAsync(row2, InsertOption.GetNewId);
             Assert.IsTrue(newId1 + 1 == newId2);
 
 

@@ -2,7 +2,6 @@
 
 namespace ClownFish.UnitTest.Data.EntityX;
 
-[Obsolete]
 [TestClass]
 public class CURDTest : BaseTest
 {
@@ -24,7 +23,7 @@ public class CURDTest : BaseTest
                 Console.WriteLine("Database Type: " + db.DatabaseType);
 
                 // insert
-                int newId = (int)product.Insert(db, true);
+                int newId = (int)db.Entity.Insert(product, InsertOption.GetNewId);
 
                 if( db.DatabaseType == DatabaseType.SQLSERVER)
                     AssertLastQuery(@"INSERT INTO Products(ProductName,CategoryID,Unit,UnitPrice,Remark,Quantity) VALUES (@p1,@p2,@p3,@p4,@p5,@p6); SELECT SCOPE_IDENTITY();");
@@ -40,7 +39,7 @@ public class CURDTest : BaseTest
 
 
                 // query
-                Product product2 = db.GetByKey<Product>(newId);
+                Product product2 = db.Entity.GetByKey<Product>(newId);
 
                 if( db.DatabaseType == DatabaseType.DaMeng )
                     AssertLastQuery(@"SELECT *  FROM Products WHERE  ProductID=:p7");
@@ -68,7 +67,7 @@ public class CURDTest : BaseTest
                 };
 
                 // update
-                int effect = db.Update(product3);
+                int effect = db.Entity.Update(product3);
 
                 if( db.DatabaseType == DatabaseType.DaMeng )
                     AssertLastQuery(@"UPDATE Products SET  ProductName=:p8, CategoryID=:p9, Unit=:p10, UnitPrice=:p11, Quantity=:p12 WHERE ProductID = :p13");
@@ -77,7 +76,7 @@ public class CURDTest : BaseTest
 
                 Assert.AreEqual(1, effect);
 
-                Product product4 = db.GetByKey<Product>(newId);
+                Product product4 = db.Entity.GetByKey<Product>(newId);
 
                 if( db.DatabaseType == DatabaseType.DaMeng )
                     AssertLastQuery(@"SELECT *  FROM Products WHERE  ProductID=:p14");
@@ -92,14 +91,14 @@ public class CURDTest : BaseTest
 
 
                 // delete
-                db.Delete<Product>(newId);
+                db.Entity.Delete<Product>(newId);
 
                 if( db.DatabaseType == DatabaseType.DaMeng )
                     AssertLastQuery(@"DELETE FROM Products WHERE  ProductID=:p15");
                 else
                     AssertLastQuery(@"DELETE FROM Products WHERE  ProductID=@p15");
 
-                Product product5 = db.GetByKey<Product>(newId);
+                Product product5 = db.Entity.GetByKey<Product>(newId);
 
                 if( db.DatabaseType == DatabaseType.DaMeng )
                     AssertLastQuery(@"SELECT *  FROM Products WHERE  ProductID=:p16");
@@ -128,14 +127,14 @@ public class CURDTest : BaseTest
             dbContext.EnableDelimiter = true;
 
             // insert
-            int newId = (int)await product.InsertAsync(dbContext, true);
+            int newId = (int)await dbContext.Entity.InsertAsync(product, InsertOption.GetNewId);
             AssertLastQuery(@"INSERT INTO [Products]([ProductName],[CategoryID],[Unit],[UnitPrice],[Remark],[Quantity]) VALUES (@p1,@p2,@p3,@p4,@p5,@p6); SELECT SCOPE_IDENTITY();");
             Assert.IsTrue(newId > 0);
             Console.WriteLine(newId);
 
 
             // query
-            Product product2 = await dbContext.GetByKeyAsync<Product>(newId);
+            Product product2 = await dbContext.Entity.GetByKeyAsync<Product>(newId);
             AssertLastQuery(@"SELECT *  FROM [Products] WHERE  [ProductID]=@p7");
             Assert.IsNotNull(product2);
             Assert.AreEqual(newId, product2.ProductID);
@@ -158,11 +157,11 @@ public class CURDTest : BaseTest
             };
 
             // update
-            int effect = await dbContext.UpdateAsync(product3);
+            int effect = await dbContext.Entity.UpdateAsync(product3);
             AssertLastQuery(@"UPDATE [Products] SET  [ProductName]=@p8, [CategoryID]=@p9, [Unit]=@p10, [UnitPrice]=@p11, [Quantity]=@p12 WHERE [ProductID] = @p13");
             Assert.AreEqual(1, effect);
 
-            Product product4 = await dbContext.GetByKeyAsync<Product>(newId);
+            Product product4 = await dbContext.Entity.GetByKeyAsync<Product>(newId);
             AssertLastQuery(@"SELECT *  FROM [Products] WHERE  [ProductID]=@p14");
             Assert.IsNotNull(product4);
             Assert.AreEqual("EntityExtensionsTest_xxxxxxxx", product4.ProductName);
@@ -172,10 +171,10 @@ public class CURDTest : BaseTest
 
 
             // delete
-            await dbContext.DeleteAsync<Product>(newId);
+            await dbContext.Entity.DeleteAsync<Product>(newId);
             AssertLastQuery(@"DELETE FROM [Products] WHERE  [ProductID]=@p15");
 
-            Product product5 = await dbContext.GetByKeyAsync<Product>(newId);
+            Product product5 = await dbContext.Entity.GetByKeyAsync<Product>(newId);
             AssertLastQuery(@"SELECT *  FROM [Products] WHERE  [ProductID]=@p16");
             Assert.IsNull(product5);
         }
@@ -200,7 +199,7 @@ public class CURDTest : BaseTest
                 Console.WriteLine("Database Type: " + db.DatabaseType);
 
                 // insert
-                int newId = (int)product.Insert(db, true);
+                int newId = (int)db.Entity.Insert(product, InsertOption.GetNewId);
 
                 if( db.DatabaseType == DatabaseType.SQLSERVER )
                     AssertLastQuery(@"INSERT INTO Products(ProductName,CategoryID,Unit,UnitPrice,Remark,Quantity) VALUES (@p1,@p2,@p3,@p4,@p5,@p6); SELECT SCOPE_IDENTITY();");
@@ -320,7 +319,7 @@ public class CURDTest : BaseTest
             dbContext.EnableDelimiter = true;
 
             // insert
-            int newId = (int)await product.InsertAsync(dbContext, true);
+            int newId = (int)await dbContext.Entity.InsertAsync(product, InsertOption.GetNewId);
             AssertLastQuery(@"INSERT INTO [Products]([ProductName],[CategoryID],[Unit],[UnitPrice],[Remark],[Quantity]) VALUES (@p1,@p2,@p3,@p4,@p5,@p6); SELECT SCOPE_IDENTITY();");
             Assert.IsTrue(newId > 0);
             Console.WriteLine(newId);
@@ -408,7 +407,7 @@ public class CURDTest : BaseTest
             dbContext.EnableDelimiter = true;
 
             // insert
-            int newId = (int)await product.InsertAsync(dbContext, true);
+            int newId = (int)await dbContext.Entity.InsertAsync(product, InsertOption.GetNewId);
             AssertLastQuery(@"INSERT INTO `Products`(`ProductName`,`CategoryID`,`Unit`,`UnitPrice`,`Remark`,`Quantity`) VALUES (@p1,@p2,@p3,@p4,@p5,@p6); SELECT LAST_INSERT_ID();");
             Assert.IsTrue(newId > 0);
             Console.WriteLine(newId);

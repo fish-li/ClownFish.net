@@ -64,7 +64,7 @@ internal static class EntityDescriptionCache
             if( attr != null && attr.Ignore )
                 continue;
 
-            Type dataType = Nullable.GetUnderlyingType(prop.PropertyType) ?? prop.PropertyType;
+            Type dataType = prop.PropertyType.GetRealType();  // 排除Nullable类型的影响, 例如：int? => int
 
 
             // 排除不支持的数据类型（有可能是嵌套实体）

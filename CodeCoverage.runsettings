@@ -1,0 +1,46 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!-- File name extension must be .runsettings
+    copy from https://learn.microsoft.com/zh-cn/visualstudio/test/customizing-code-coverage-analysis?view=visualstudio
+-->
+<RunSettings>
+	<DataCollectionRunSettings>
+		<DataCollectors>
+			<DataCollector friendlyName="Code Coverage" uri="datacollector://Microsoft/CodeCoverage/2.0" assemblyQualifiedName="Microsoft.VisualStudio.Coverage.DynamicCoverageDataCollector, Microsoft.VisualStudio.TraceCollector, Version=11.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a">
+				<Configuration>
+					<Format>coverage</Format>
+					<!-- When set to False, test assemblies will not be added to the coverage report. -->
+					<IncludeTestAssembly>True</IncludeTestAssembly>
+					<CodeCoverage>
+
+						<!-- Match assembly file paths: -->
+						<ModulePaths>
+							<Include>
+								<ModulePath>ClownFish\.net\.dll</ModulePath>
+							</Include>
+						</ModulePaths>
+
+						<!-- Match fully qualified names of functions: -->
+						<!-- (Use "\." to delimit namespaces in C# or Visual Basic, "::" in C++.)  -->
+						<!--<Functions>
+							<Include>
+								<Function>^ClownFish\..*</Function>
+							</Include>
+						</Functions>-->
+
+						<Attributes>
+							<Exclude>
+								<!-- Don't forget "Attribute" at the end of the name -->
+								<Attribute>^System\.Diagnostics\.DebuggerHiddenAttribute$</Attribute>
+								<Attribute>^System\.Diagnostics\.DebuggerNonUserCodeAttribute$</Attribute>
+								<Attribute>^System\.CodeDom\.Compiler\.GeneratedCodeAttribute$</Attribute>
+								<Attribute>^System\.Diagnostics\.CodeAnalysis\.ExcludeFromCodeCoverageAttribute$</Attribute>
+							</Exclude>
+						</Attributes>
+
+
+					</CodeCoverage>
+				</Configuration>
+			</DataCollector>
+		</DataCollectors>
+	</DataCollectionRunSettings>
+</RunSettings>

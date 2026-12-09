@@ -16,7 +16,7 @@ internal static class CodeCompilerHelper
         // 不直接调用 CompileCode 这个方法，让它在AOT编译时被裁剪掉
         // 因为它依赖一大堆 Microsoft.CodeAnalysis.CSharp 类型，如果不裁剪掉，会导致生成的文件过大
 
-        MethodInfo method = typeof(CodeCompilerHelper).Assembly.GetType("ClownFish.Data.CodeDom.CodeCompilerHelper0")
+        MethodInfo method = typeof(CodeCompilerHelper).Assembly.GetType("ClownFish.Data.CodeDom.CodeCompilerHelper0", false, false)
                                 .GetMethod("CompileCode", BindingFlags.NonPublic | BindingFlags.Static);
         try {
             return (Assembly)method.Invoke(null, new object[] { code, dllOutPath });

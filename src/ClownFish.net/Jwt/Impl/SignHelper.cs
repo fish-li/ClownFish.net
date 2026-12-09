@@ -23,11 +23,11 @@ internal static class RsaUtils
             throw new ArgumentException("证书没有包含公钥!");
 
         try {
-            byte[] signBytes = NbJwtBase64UrlEncoder.Decode(signature);
+            byte[] signBytes = NbJwtBase64UrlEncoder.Decode(signature);  // mybe throw FormatException
             if( publicKey.VerifyData(bytesToSign, signBytes, hashName, RSASignaturePadding.Pkcs1) == false )
                 throw new SignatureVerificationException("Jwt Token signature verify failed");
         }
-        catch( CryptographicException ) {
+        catch( Exception ex ) when (ex is CryptographicException || ex is FormatException ) {
             throw new SignatureVerificationException("Jwt Token signature verify exception");
         }
     }

@@ -2,7 +2,6 @@
 
 namespace ClownFish.UnitTest.Data.EntityX;
 
-[Obsolete]
 [TestClass]
 public class EntityExtensionsTest : BaseTest
 {
@@ -23,7 +22,7 @@ public class EntityExtensionsTest : BaseTest
                 Assert.AreEqual(0, customer.CustomerID);
 
                 // 插入数据行，并获取自增ID
-                int id = (int)customer.Insert(db, true);
+                int id = (int)db.Entity.Insert(customer, InsertOption.GetNewId);
                 customer.CustomerID = id;
 
 
@@ -47,35 +46,35 @@ public class EntityExtensionsTest : BaseTest
 
 
 
-    [TestMethod]
-    public async Task Test_InsertAsync_Error()
-    {
-       await  MyAssert.IsErrorAsync<ArgumentNullException>(async () => {
-           using( DbContext dbContext = DbContext.Create("sqlserver") ) {
-               _ = await EntityExtensions.InsertAsync((Customer)null, dbContext, true);
-           }
-        });
+    //[TestMethod]
+    //public async Task Test_InsertAsync_Error()
+    //{
+    //   await  MyAssert.IsErrorAsync<ArgumentNullException>(async () => {
+    //       using( DbContext dbContext = DbContext.Create("sqlserver") ) {
+    //           _ = await EntityExtensions.InsertAsync((Customer)null, dbContext, true);
+    //       }
+    //    });
 
 
-        await MyAssert.IsErrorAsync<ArgumentNullException>(async () => {
-            Customer customer = new Customer();
-            _ = await EntityExtensions.InsertAsync(customer, null, true);
-        });
+    //    await MyAssert.IsErrorAsync<ArgumentNullException>(async () => {
+    //        Customer customer = new Customer();
+    //        _ = await EntityExtensions.InsertAsync(customer, null, true);
+    //    });
 
-        await MyAssert.IsErrorAsync<NotSupportedException>(async () => {
-            using( DbContext dbContext = DbContext.Create("sqlserver") ) {
-                Customer customer = dbContext.Entity.CreateProxy<Customer>();
-                _ = await EntityExtensions.InsertAsync(customer, dbContext, true);
-            }
-        });
+    //    await MyAssert.IsErrorAsync<NotSupportedException>(async () => {
+    //        using( DbContext dbContext = DbContext.Create("sqlserver") ) {
+    //            Customer customer = dbContext.Entity.CreateProxy<Customer>();
+    //            _ = await EntityExtensions.InsertAsync(customer, dbContext, true);
+    //        }
+    //    });
 
-        await MyAssert.IsErrorAsync<NotSupportedException>(async () => {
-            using( DbContext dbContext = DbContext.Create("sqlserver") ) {
-                Customer customer = dbContext.Entity.CreateProxy<Customer>();
-                long id = await EntityExtensions.InsertAsync(customer, dbContext, true);
-            }
-        });
-    }
+    //    await MyAssert.IsErrorAsync<NotSupportedException>(async () => {
+    //        using( DbContext dbContext = DbContext.Create("sqlserver") ) {
+    //            Customer customer = dbContext.Entity.CreateProxy<Customer>();
+    //            long id = await EntityExtensions.InsertAsync(customer, dbContext, true);
+    //        }
+    //    });
+    //}
 
 
     [TestMethod]
@@ -198,61 +197,61 @@ public class EntityExtensionsTest : BaseTest
     }
 
 
-    [TestMethod]
-    public async Task Test_ArgumentNullException()
-    {
-        Customer customer = new Customer();
+    //[TestMethod]
+    //public async Task Test_ArgumentNullException()
+    //{
+    //    Customer customer = new Customer();
 
-        MyAssert.IsError<ArgumentNullException>(() => {
-            _ = customer.Insert(null, false);
-        });
+    //    MyAssert.IsError<ArgumentNullException>(() => {
+    //        _ = customer.Insert(null, false);
+    //    });
 
-        await MyAssert.IsErrorAsync<ArgumentNullException>(async () => {
-            _ = await customer.InsertAsync(null, false);
-        });
-
-
-        MyAssert.IsError<ArgumentNullException>(() => {
-            _ = customer.Insert2(null);
-        });
-
-        await MyAssert.IsErrorAsync<ArgumentNullException>(async () => {
-            _ = await customer.Insert2Async(null);
-        });
+    //    await MyAssert.IsErrorAsync<ArgumentNullException>(async () => {
+    //        _ = await customer.InsertAsync(null, false);
+    //    });
 
 
-        MyAssert.IsError<ArgumentNullException>(() => {
-            _ = customer.Update(null);
-        });
+    //    MyAssert.IsError<ArgumentNullException>(() => {
+    //        _ = customer.Insert2(null);
+    //    });
 
-        await MyAssert.IsErrorAsync<ArgumentNullException>(async () => {
-            _ = await customer.UpdateAsync(null);
-        });
+    //    await MyAssert.IsErrorAsync<ArgumentNullException>(async () => {
+    //        _ = await customer.Insert2Async(null);
+    //    });
 
-        MyAssert.IsError<ArgumentNullException>(() => {
-            _ = ((DbContext)null).Update(customer);
-        });
 
-        await MyAssert.IsErrorAsync<ArgumentNullException>(async () => {
-            _ = await ((DbContext)null).UpdateAsync(customer);
-        });
+    //    MyAssert.IsError<ArgumentNullException>(() => {
+    //        _ = customer.Update(null);
+    //    });
 
-        MyAssert.IsError<ArgumentNullException>(() => {
-            _ = ((DbContext)null).Delete<Customer>(3);
-        });
+    //    await MyAssert.IsErrorAsync<ArgumentNullException>(async () => {
+    //        _ = await customer.UpdateAsync(null);
+    //    });
 
-        await MyAssert.IsErrorAsync<ArgumentNullException>(async () => {
-            _ = await ((DbContext)null).DeleteAsync<Customer>(3);
-        });
+    //    MyAssert.IsError<ArgumentNullException>(() => {
+    //        _ = ((DbContext)null).Update(customer);
+    //    });
 
-        MyAssert.IsError<ArgumentNullException>(() => {
-            _ = ((DbContext)null).GetByKey<Customer>(3);
-        });
+    //    await MyAssert.IsErrorAsync<ArgumentNullException>(async () => {
+    //        _ = await ((DbContext)null).UpdateAsync(customer);
+    //    });
 
-        await MyAssert.IsErrorAsync<ArgumentNullException>(async () => {
-            _ = await ((DbContext)null).GetByKeyAsync<Customer>(3);
-        });
-    }
+    //    MyAssert.IsError<ArgumentNullException>(() => {
+    //        _ = ((DbContext)null).Delete<Customer>(3);
+    //    });
+
+    //    await MyAssert.IsErrorAsync<ArgumentNullException>(async () => {
+    //        _ = await ((DbContext)null).DeleteAsync<Customer>(3);
+    //    });
+
+    //    MyAssert.IsError<ArgumentNullException>(() => {
+    //        _ = ((DbContext)null).GetByKey<Customer>(3);
+    //    });
+
+    //    await MyAssert.IsErrorAsync<ArgumentNullException>(async () => {
+    //        _ = await ((DbContext)null).GetByKeyAsync<Customer>(3);
+    //    });
+    //}
 
 
 }

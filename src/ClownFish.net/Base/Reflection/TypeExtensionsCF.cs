@@ -27,14 +27,31 @@ public static class TypeExtensionsCF
 
 
     /// <summary>
-    /// 得到一个实际的类型（排除Nullable类型的影响）。比如：int? 最后将得到int
+    /// 如果是可空类型则返回对应的值类型（比如：int? 最后将得到int），否则返回 null
+    /// </summary>
+    /// <param name="type"></param>
+    /// <returns></returns>
+    public static Type TryGetNullableUnderlyingType(this Type type)
+    {
+        if( type.IsNullableType() )
+            // https://learn.microsoft.com/zh-cn/dotnet/core/compatibility/core-libraries/11/nullable-getunderlyingtype-throws
+            return Nullable.GetUnderlyingType(type);
+        else
+            return null;
+    }
+
+
+
+    /// <summary>
+    /// 如果是可空类型则返回对应的值类型（比如：int? 最后将得到int），否则返回原类型
     /// </summary>
     /// <param name="type"></param>
     /// <returns></returns>
     public static Type GetRealType(this Type type)
     {
-        if( type.IsGenericType )
-            return Nullable.GetUnderlyingType(type) ?? type;
+        if( type.IsNullableType() )
+            // https://learn.microsoft.com/zh-cn/dotnet/core/compatibility/core-libraries/11/nullable-getunderlyingtype-throws
+            return Nullable.GetUnderlyingType(type);
         else
             return type;
     }
@@ -42,13 +59,14 @@ public static class TypeExtensionsCF
     /// <summary>
     /// 判断指定的类型是不是可空类型
     /// </summary>
-    /// <param name="nullableType"></param>
+    /// <param name="type"></param>
     /// <returns></returns>
-    public static bool IsNullableType(this Type nullableType)
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static bool IsNullableType(this Type type)
     {
-        if( nullableType.IsGenericType
-            && nullableType.IsGenericTypeDefinition == false
-            && nullableType.GetGenericTypeDefinition() == typeof(Nullable<>) )
+        if( type.IsGenericType
+            && type.IsGenericTypeDefinition == false
+            && type.GetGenericTypeDefinition() == typeof(Nullable<>) )
             return true;
 
         return false;
@@ -57,15 +75,11 @@ public static class TypeExtensionsCF
     /// <summary>
     /// 判断指定的类型是不是 可空的枚举 类型
     /// </summary>
-    /// <param name="nullableType"></param>
+    /// <param name="type"></param>
     /// <returns></returns>
-    public static bool IsNullableEnum(this Type nullableType)
+    public static bool IsNullableEnum(this Type type)
     {
-        if( nullableType.IsGenericType
-            && nullableType.IsGenericTypeDefinition == false
-            && nullableType.GetGenericTypeDefinition() == typeof(Nullable<>)
-            && Nullable.GetUnderlyingType(nullableType).IsEnum
-            )
+        if( type.IsNullableType() && Nullable.GetUnderlyingType(type).IsEnum )
             return true;
 
         return false;
