@@ -64,19 +64,19 @@ public sealed class DataSpliter<T> where T : class
         if( _sb == null )
             _sb = new StringBuilder(_partSize);
 
-        int count = 0;
+        int len = 0;
         using( StringWriter writer = new StringWriter(_sb) ) {
-            count = GetNextPart(writer);
+            len = GetNextPart(writer);
         }
 
-        if( count == 0 ) {
+        if( len == 0 ) {
             return null;
         }
         else {
             string result = _sb.ToString();
             _sb.Clear();
 
-            if( result.Length != count )
+            if( result.Length != len )
                 throw new ApplicationException("DataSpliter.GetNextPart inner error!");
 
             return result;
@@ -91,21 +91,21 @@ public sealed class DataSpliter<T> where T : class
     /// <returns></returns>
     public int GetNextPart(TextWriter writer)
     {
-        int count = 0;
+        int len = 0;
 
         // 上一次已读出，但由于超过分块长度而没有“合并”的部分
         if( string.IsNullOrEmpty(_lastLine) == false ) {
             writer.Write(_lastLine);
-            count += _lastLine.Length;
+            len += _lastLine.Length;
             _lastLine = null;
         }
 
         // 上一次读了一个“大”块头，只能单独返回
-        if( count >= _partSize )
-            return count;
+        if( len >= _partSize )
+            return len;
 
         if( _index >= _list.Count )
-            return count;
+            return len;
 
 
 
@@ -115,11 +115,11 @@ public sealed class DataSpliter<T> where T : class
             _index++;
 
             if( string.IsNullOrEmpty(_lastLine) == false ) {
-                if( count + _separator.Length + _lastLine.Length > _partSize ) {
+                if( len + _separator.Length + _lastLine.Length > _partSize ) {
 
-                    if( count == 0 ) {
+                    if( len == 0 ) {
                         writer.Write(_lastLine);
-                        count += _lastLine.Length;
+                        len += _lastLine.Length;
                         _lastLine = null;
                     }
                     else {
@@ -127,13 +127,13 @@ public sealed class DataSpliter<T> where T : class
                     }
                 }
                 else {
-                    if( count > 0 ) {
+                    if( len > 0 ) {
                         writer.Write(_separator);
-                        count += _separator.Length;
+                        len += _separator.Length;
                     }
 
                     writer.Write(_lastLine);
-                    count += _lastLine.Length;
+                    len += _lastLine.Length;
                     _lastLine = null;
                 }
             }
@@ -143,6 +143,16 @@ public sealed class DataSpliter<T> where T : class
 
         }
 
-        return count;
+        return len;
+    }
+
+    /// <summary>
+    /// 是否已经读到最后一个数据块
+    /// </summary>
+    public bool IsEnd
+    {
+        get {
+            return _index >= _list.Count && string.IsNullOrEmpty(_lastLine);
+        }
     }
 }

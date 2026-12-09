@@ -14,15 +14,19 @@ public class DataSpliterTest
         DataSpliter<string> spliter = new DataSpliter<string>(list, x => x, 100, "\n");
 
         string line = spliter.GetNextPart();
+        Assert.IsFalse(spliter.IsEnd);
         Assert.AreEqual(97, line.Length);
 
         line = spliter.GetNextPart();
+        Assert.IsFalse(spliter.IsEnd);
         Assert.AreEqual(98, line.Length);
 
         line = spliter.GetNextPart();
-        Assert.AreEqual(99, line.Length);
+        Assert.IsTrue(spliter.IsEnd);
+        Assert.AreEqual(99, line.Length);        
 
         line = spliter.GetNextPart();
+        Assert.IsTrue(spliter.IsEnd);
         Assert.IsNull(line);
     }
 
@@ -43,21 +47,27 @@ public class DataSpliterTest
         DataSpliter<string> spliter = new DataSpliter<string>(list, x => x, 100, "\n");
 
         string line = spliter.GetNextPart();
+        Assert.IsFalse(spliter.IsEnd);
         Assert.AreEqual(92, line.Length);  // 20+1+30+1+40
 
         line = spliter.GetNextPart();
+        Assert.IsFalse(spliter.IsEnd);
         Assert.AreEqual(98, line.Length);
 
         line = spliter.GetNextPart();
+        Assert.IsFalse(spliter.IsEnd);
         Assert.AreEqual(120, line.Length);
 
         line = spliter.GetNextPart();
+        Assert.IsFalse(spliter.IsEnd);
         Assert.AreEqual(30, line.Length);
 
         line = spliter.GetNextPart();
+        Assert.IsTrue(spliter.IsEnd);
         Assert.AreEqual(100, line.Length);
 
         line = spliter.GetNextPart();
+        Assert.IsTrue(spliter.IsEnd);
         Assert.IsNull(line);
     }
 
@@ -73,15 +83,19 @@ public class DataSpliterTest
         DataSpliter<string> spliter = new DataSpliter<string>(list, x => x, 100, "\n");
 
         string line = spliter.GetNextPart();
+        Assert.IsFalse(spliter.IsEnd);
         Assert.AreEqual(100, line.Length);
 
         line = spliter.GetNextPart();
+        Assert.IsFalse(spliter.IsEnd);
         Assert.AreEqual(100, line.Length);
 
         line = spliter.GetNextPart();
+        Assert.IsTrue(spliter.IsEnd);
         Assert.AreEqual(99, line.Length);
 
         line = spliter.GetNextPart();
+        Assert.IsTrue(spliter.IsEnd);
         Assert.IsNull(line);
     }
 
@@ -102,18 +116,23 @@ public class DataSpliterTest
         DataSpliter<string> spliter = new DataSpliter<string>(list, x => x, 100, "\n");
 
         string line = spliter.GetNextPart();
+        Assert.IsFalse(spliter.IsEnd);
         Assert.AreEqual(110, line.Length);
 
         line = spliter.GetNextPart();
+        Assert.IsFalse(spliter.IsEnd);
         Assert.AreEqual(62, line.Length);
 
         line = spliter.GetNextPart();
+        Assert.IsFalse(spliter.IsEnd);
         Assert.AreEqual(40, line.Length);
 
         line = spliter.GetNextPart();
+        Assert.IsTrue(spliter.IsEnd);
         Assert.AreEqual(99, line.Length);
 
         line = spliter.GetNextPart();
+        Assert.IsTrue(spliter.IsEnd);
         Assert.IsNull(line);
     }
 
@@ -129,15 +148,19 @@ public class DataSpliterTest
         DataSpliter<string> spliter = new DataSpliter<string>(list, x => x, 100, "\n");
 
         string line = spliter.GetNextPart();
+        Assert.IsFalse(spliter.IsEnd);
         Assert.AreEqual(100, line.Length);
 
         line = spliter.GetNextPart();
+        Assert.IsFalse(spliter.IsEnd);
         Assert.AreEqual(100, line.Length);
 
         line = spliter.GetNextPart();
+        Assert.IsTrue(spliter.IsEnd);
         Assert.AreEqual(100, line.Length);
 
         line = spliter.GetNextPart();
+        Assert.IsTrue(spliter.IsEnd);
         Assert.IsNull(line);
     }
 
@@ -153,15 +176,19 @@ public class DataSpliterTest
         DataSpliter<string> spliter = new DataSpliter<string>(list, x => x, 100, "\n");
 
         string line = spliter.GetNextPart();
+        Assert.IsFalse(spliter.IsEnd);
         Assert.AreEqual(101, line.Length);
 
         line = spliter.GetNextPart();
+        Assert.IsFalse(spliter.IsEnd);
         Assert.AreEqual(101, line.Length);
 
         line = spliter.GetNextPart();
+        Assert.IsTrue(spliter.IsEnd);
         Assert.AreEqual(101, line.Length);
 
         line = spliter.GetNextPart();
+        Assert.IsTrue(spliter.IsEnd);
         Assert.IsNull(line);
     }
 
@@ -176,15 +203,19 @@ public class DataSpliterTest
         DataSpliter<string> spliter = new DataSpliter<string>(list, x => x, 100, "\n");
 
         string line = spliter.GetNextPart();
+        Assert.IsFalse(spliter.IsEnd);
         Assert.AreEqual(99, line.Length);
 
         line = spliter.GetNextPart();
+        Assert.IsFalse(spliter.IsEnd);
         Assert.AreEqual(99, line.Length);
 
         line = spliter.GetNextPart();
+        Assert.IsTrue(spliter.IsEnd);
         Assert.AreEqual(99, line.Length);
 
         line = spliter.GetNextPart();
+        Assert.IsTrue(spliter.IsEnd);
         Assert.IsNull(line);
     }
 
@@ -209,21 +240,27 @@ public class DataSpliterTest
         DataSpliter<string> spliter = new DataSpliter<string>(list, x => x, 100, "\n");
 
         string line = spliter.GetNextPart();
+        Assert.IsFalse(spliter.IsEnd);
         Assert.AreEqual(100, line.Length);
 
         line = spliter.GetNextPart();
+        Assert.IsFalse(spliter.IsEnd);
         Assert.AreEqual(1, line.Length);
 
         line = spliter.GetNextPart();
+        Assert.IsFalse(spliter.IsEnd);
         Assert.AreEqual(99, line.Length);
 
         line = spliter.GetNextPart();
+        Assert.IsFalse(spliter.IsEnd);
         Assert.AreEqual(100, line.Length);
 
         line = spliter.GetNextPart();
+        Assert.IsTrue(spliter.IsEnd);
         Assert.AreEqual(98, line.Length);
 
         line = spliter.GetNextPart();
+        Assert.IsTrue(spliter.IsEnd);
         Assert.IsNull(line);
     }
 
@@ -248,24 +285,31 @@ public class DataSpliterTest
         DataSpliter<string> spliter = new DataSpliter<string>(list, x => x, 100, "\r\n");
 
         string line = spliter.GetNextPart();
+        Assert.IsFalse(spliter.IsEnd);
         Assert.AreEqual(50, line.Length);
 
         line = spliter.GetNextPart();
+        Assert.IsFalse(spliter.IsEnd);
         Assert.AreEqual(52, line.Length);
 
         line = spliter.GetNextPart();
+        Assert.IsFalse(spliter.IsEnd);
         Assert.AreEqual(99, line.Length);
 
         line = spliter.GetNextPart();
+        Assert.IsFalse(spliter.IsEnd);
         Assert.AreEqual(1, line.Length);
 
         line = spliter.GetNextPart();
+        Assert.IsFalse(spliter.IsEnd);
         Assert.AreEqual(98, line.Length);
 
         line = spliter.GetNextPart();
+        Assert.IsTrue(spliter.IsEnd);
         Assert.AreEqual(98, line.Length);
 
         line = spliter.GetNextPart();
+        Assert.IsTrue(spliter.IsEnd);
         Assert.IsNull(line);
     }
 
@@ -286,15 +330,19 @@ public class DataSpliterTest
         DataSpliter<string> spliter = new DataSpliter<string>(list, x => x, 100, "\n");
 
         string line = spliter.GetNextPart();
+        Assert.IsFalse(spliter.IsEnd);
         Assert.AreEqual(99, line.Length);
 
         line = spliter.GetNextPart();
+        Assert.IsFalse(spliter.IsEnd);
         Assert.AreEqual(99, line.Length);
 
         line = spliter.GetNextPart();
+        Assert.IsTrue(spliter.IsEnd);
         Assert.AreEqual(99, line.Length);
 
         line = spliter.GetNextPart();
+        Assert.IsTrue(spliter.IsEnd);
         Assert.IsNull(line);
     }
 
