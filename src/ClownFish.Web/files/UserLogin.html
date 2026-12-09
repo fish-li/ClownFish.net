@@ -59,7 +59,7 @@
             <input type="text" class="text" id="txtLoginName" name="loginName" />
         </td>
     </tr>
-    <tr><td></td><td><button class="button" id="btnGetCode">获取登录码</button><span id="labTip">（发送到企业微信）</span></td></tr>
+    <tr><td></td><td><button class="button" id="btnGetCode">获取登录码</button><span id="labTip">（使用IM渠道发送）</span></td></tr>
 
     <tr><td colspan="2" style="height: 55px;"></td></tr>
 
@@ -103,7 +103,7 @@
                     if (result == "200") {
                         $("#btnGetCode").hide();
                         $("#txtLoginName").attr("readonly", "readonly");
-                        $("#labTip").text("登录码已发送到企业微信，请查收。");
+                        $("#labTip").text("登录码已发送，请查收。");
                         $("#btnLogin").removeAttr("disabled");
                         $("#txtLoginCode").focus();
                     }

@@ -22,7 +22,7 @@ internal static class EnvArgs0
     /// <summary>
     /// 判断当前进程是不是运行在 docker 容器中
     /// </summary>
-    public static readonly bool IsInDocker = EnvironmentVariables.Get("DOTNET_RUNNING_IN_CONTAINER").TryToBool();
+    public static readonly bool IsInDocker = Environment.GetEnvironmentVariable("DOTNET_RUNNING_IN_CONTAINER").TryToBool();
 
     /// <summary>
     /// 判断当前进程是不是部署在 Kubernetes 集群中

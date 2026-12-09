@@ -87,7 +87,7 @@ internal sealed class SendLoginCodeHandler : IAsyncNHttpHandler
 
         string code = Guid.NewGuid().ToString("N").Substring(0, 6);
 
-        // 通过企业微信发送登录码
+        // 通过IM发送登录码
         string text = $"{EnvUtils.GetAppName()} 登录码： {code} ，有效期2分钟。";
         BaseUserLoginModule.Instance.SetLoginCode(loginName, text);
 
